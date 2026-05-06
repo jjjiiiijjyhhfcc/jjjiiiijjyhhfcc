@@ -1,0 +1,60 @@
+<view class="container result-page" wx:if="{{result}}">
+  <view class="screen-header">
+    <text class="screen-badge">已经完成</text>
+    <text class="screen-title">这张证件照已经准备好了</text>
+    <text class="screen-caption">{{saveHint}}</text>
+  </view>
+
+  <view class="hero card">
+    <image class="result-image" src="{{result.resultPath}}" mode="aspectFit"></image>
+    <view class="result-tags">
+      <text class="result-tag">{{result.presetLabel}}</text>
+      <text class="result-tag muted">{{backgroundLabel}}</text>
+      <text class="result-tag muted">{{result.exportFormatLabel}}</text>
+    </view>
+    <view class="result-note">
+      <image class="result-note-icon" src="/assets/icons/icon-save.png" mode="aspectFit"></image>
+      <text>保存后会同时出现在历史记录里，之后也能继续查看或微调。</text>
+    </view>
+  </view>
+
+  <view class="card meta-card">
+    <view class="section-head meta-head">
+      <view class="section-label">
+        <image class="section-icon" src="/assets/icons/icon-format.png" mode="aspectFit"></image>
+        <text class="section-title">这张证件照的信息</text>
+      </view>
+      <text class="pill-note">可直接使用</text>
+    </view>
+    <view class="meta-row">
+      <text class="meta-label">规格</text>
+      <text class="meta-value">{{result.presetLabel}}</text>
+    </view>
+    <view class="meta-row">
+      <text class="meta-label">背景</text>
+      <text class="meta-value">{{backgroundLabel}}</text>
+    </view>
+    <view class="meta-row">
+      <text class="meta-label">格式</text>
+      <text class="meta-value">{{result.exportFormatLabel}}</text>
+    </view>
+    <view class="meta-row">
+      <text class="meta-label">文件信息</text>
+      <text class="meta-value">{{sizeTag}}</text>
+    </view>
+    <view class="meta-row">
+      <text class="meta-label">基础增强</text>
+      <text class="meta-value">{{result.enhanceLabel}}</text>
+    </view>
+  </view>
+
+  <view class="action-row">
+    <button class="btn-secondary half-button" bindtap="continueEditing">继续微调</button>
+    <button class="btn-primary half-button" bindtap="saveImage">保存到相册</button>
+  </view>
+
+  <view class="secondary-actions">
+    <text bindtap="viewHistory">查看历史记录</text>
+    <text bindtap="backHome">返回首页</text>
+  </view>
+</view>

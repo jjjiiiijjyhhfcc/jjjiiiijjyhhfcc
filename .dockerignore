@@ -1,0 +1,6 @@
+.git
+.DS_Store
+node_modules
+backend/outputs
+backend/*.log
+miniapp/project.private.config.json

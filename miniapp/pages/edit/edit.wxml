@@ -1,0 +1,245 @@
+<view class="container edit-page">
+  <view class="screen-header">
+    <text class="screen-badge">正在制作</text>
+    <text class="screen-title">把这张照片调成合适的证件照</text>
+    <text class="screen-caption">背景、尺寸和文件大小都能边调边看，确认好后再保存即可。</text>
+  </view>
+
+  <view class="preview-card card">
+    <view class="preview-header">
+      <view class="preview-copy">
+        <view class="section-head preview-head">
+          <view class="section-label">
+            <image class="section-icon" src="/assets/icons/icon-upload.png" mode="aspectFit"></image>
+            <text class="section-title">当前效果</text>
+          </view>
+          <text class="pill-note">实时预览</text>
+        </view>
+        <view class="section-subtitle">抠图完成后，你可以继续微调背景、尺寸和人物位置。</view>
+      </view>
+      <view class="header-actions">
+        <text bindtap="chooseNewImage">换一张</text>
+        <text bindtap="resetAdjustments">恢复默认</text>
+      </view>
+    </view>
+
+    <view class="stage-wrap">
+      <view class="stage-frame" style="height: {{previewHeightRpx}}rpx;" catchtouchstart="handleTouchStart" catchtouchmove="handleTouchMove" catchtouchend="handleTouchEnd">
+        <canvas type="2d" id="editorCanvas" class="stage-canvas"></canvas>
+
+        <view class="loading-mask" wx:if="{{loading}}">
+          <view class="loading-panel">
+            <view class="loading-title">正在准备你的证件照</view>
+            <view class="loading-desc">首次会自动抠图，完成后就能继续调整背景、尺寸和文件大小。</view>
+          </view>
+        </view>
+
+        <view class="error-mask" wx:if="{{!loading && mattingError}}">
+          <view class="loading-panel error-panel">
+            <view class="loading-title">这张照片暂时没处理成功</view>
+            <view class="loading-desc">{{mattingError}}</view>
+            <view class="error-actions">
+              <button class="btn-secondary small-btn" bindtap="chooseNewImage">重选照片</button>
+              <button class="btn-primary small-btn" bindtap="retryMatting">重新抠图</button>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="touch-hint" wx:if="{{!loading && !mattingError}}">{{touchHint}}</view>
+    <view class="warning-row" wx:if="{{warnings.length > 0}}">
+      <text class="warning-tag">提示</text>
+      <text class="warning-text">{{firstWarning}}</text>
+    </view>
+  </view>
+
+  <view class="card controls-card" wx:if="{{!mattingError}}">
+    <view class="control-block">
+      <view class="control-head">
+        <view class="section-label">
+          <image class="control-icon" src="/assets/icons/icon-size.png" mode="aspectFit"></image>
+          <text class="control-title">照片尺寸</text>
+        </view>
+        <text class="control-badge">常用规格</text>
+      </view>
+      <view class="option-row">
+        <view
+          class="chip {{presetId === item.id ? 'chip-active' : ''}}"
+          wx:for="{{presets}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          bindtap="selectPreset"
+        >
+          <text>{{item.label}}</text>
+          <text class="chip-sub">{{item.id === 'custom' ? item.helper : item.width + '×' + item.height}}</text>
+        </view>
+      </view>
+      <view class="custom-size-panel" wx:if="{{presetId === 'custom'}}">
+        <view class="custom-size-grid">
+          <view class="size-input-box">
+            <text class="size-label">宽度</text>
+            <input
+              class="size-input"
+              type="number"
+              maxlength="4"
+              value="{{customWidthInput}}"
+              placeholder="像素"
+              bindinput="handleCustomWidthInput"
+            />
+          </view>
+          <text class="size-separator">×</text>
+          <view class="size-input-box">
+            <text class="size-label">高度</text>
+            <input
+              class="size-input"
+              type="number"
+              maxlength="4"
+              value="{{customHeightInput}}"
+              placeholder="像素"
+              bindinput="handleCustomHeightInput"
+            />
+          </view>
+          <button class="btn-primary apply-size-btn" bindtap="applyCustomPreset">应用尺寸</button>
+        </view>
+        <view class="custom-size-summary">当前已应用：{{appliedCustomWidth}} × {{appliedCustomHeight}} px</view>
+        <view class="control-hint">支持 100px 到 4000px 的整数像素规格，导出会按这个尺寸直接生成。</view>
+        <view class="control-error" wx:if="{{customSizeError}}">{{customSizeError}}</view>
+      </view>
+    </view>
+
+    <view class="control-block">
+      <view class="control-head">
+        <view class="section-label">
+          <image class="control-icon" src="/assets/icons/icon-background.png" mode="aspectFit"></image>
+          <text class="control-title">背景颜色</text>
+        </view>
+        <text class="control-badge">红白蓝透明</text>
+      </view>
+      <view class="option-row">
+        <view
+          class="color-chip {{backgroundColor === item.id ? 'chip-active' : ''}}"
+          wx:for="{{backgroundOptions}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          bindtap="selectBackground"
+        >
+          <view
+            class="color-chip-swatch {{item.id === 'transparent' ? 'transparent-grid' : ''}}"
+            style="background: {{item.id === 'transparent' ? '#F1F5FB' : item.color}};"
+          ></view>
+          <text>{{item.label}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="control-block">
+      <view class="control-head">
+        <view class="section-label">
+          <image class="control-icon" src="/assets/icons/icon-format.png" mode="aspectFit"></image>
+          <text class="control-title">保存格式</text>
+        </view>
+        <text class="control-badge">JPG / PNG</text>
+      </view>
+      <view class="segmented-shell">
+        <view class="option-row compact-row">
+          <view
+            class="mini-chip {{exportFormat === item.id ? 'mini-chip-active' : ''}}"
+            wx:for="{{formatOptions}}"
+            wx:key="id"
+            data-id="{{item.id}}"
+            bindtap="selectFormat"
+          >
+            {{item.label}}
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="control-block" wx:if="{{exportFormat === 'jpg'}}">
+      <view class="control-head">
+        <view class="section-label">
+          <image class="control-icon" src="/assets/icons/icon-kb.png" mode="aspectFit"></image>
+          <text class="control-title">文件大小</text>
+        </view>
+        <text class="control-badge">便于提交</text>
+      </view>
+      <view class="segmented-shell">
+        <view class="option-row compact-row">
+          <view
+            class="mini-chip {{targetKb === item.id ? 'mini-chip-active' : ''}}"
+            wx:for="{{kbOptions}}"
+            wx:key="id"
+            data-id="{{item.id}}"
+            bindtap="selectTargetKb"
+          >
+            {{item.label}}
+          </view>
+        </view>
+      </view>
+      <view class="control-hint">{{kbHint}}</view>
+    </view>
+
+    <view class="control-block" wx:if="{{exportFormat === 'png'}}">
+      <view class="control-head">
+        <view class="section-label">
+          <image class="control-icon" src="/assets/icons/icon-kb.png" mode="aspectFit"></image>
+          <text class="control-title">文件大小</text>
+        </view>
+        <text class="control-badge">高保真</text>
+      </view>
+      <view class="control-hint">PNG 以透明底和高保真优先，当前不提供精确 KB 控制。</view>
+    </view>
+
+    <view class="control-block">
+      <view class="control-head">
+        <view class="section-label">
+          <image class="control-icon" src="/assets/icons/icon-enhance.png" mode="aspectFit"></image>
+          <text class="control-title">自然增强</text>
+        </view>
+        <text class="control-badge">轻度优化</text>
+      </view>
+      <view class="enhance-row">
+        <view>
+          <view class="enhance-title">轻微提亮、优化对比度、让肤感更自然</view>
+          <view class="control-hint">不会改变脸型和五官，只做温和的观感优化。</view>
+        </view>
+        <switch color="#0E6EFD" checked="{{enhanceEnabled}}" bindchange="toggleEnhance"></switch>
+      </view>
+    </view>
+
+    <view class="control-block">
+      <view class="control-head">
+        <view class="section-label">
+          <image class="control-icon" src="/assets/icons/icon-crop.png" mode="aspectFit"></image>
+          <text class="control-title">人物位置</text>
+        </view>
+        <text class="control-badge">拖拽缩放</text>
+      </view>
+      <slider
+        min="0"
+        max="100"
+        step="1"
+        value="{{scaleSliderValue}}"
+        activeColor="#0E6EFD"
+        backgroundColor="#D8E2EF"
+        bindchanging="handleScaleChange"
+        bindchange="handleScaleChange"
+      />
+      <view class="slider-legend">
+        <text>人物偏小</text>
+        <text>人物偏大</text>
+      </view>
+    </view>
+  </view>
+
+  <button class="btn-primary export-button" bindtap="exportPhoto" loading="{{exporting}}" disabled="{{loading || mattingError || exporting}}">
+    导出这张证件照
+  </button>
+
+  <view class="request-id" wx:if="{{showDebugInfo && requestId}}">
+    <text>请求编号：{{requestId}}</text>
+  </view>
+
+  <canvas type="2d" id="exportCanvas" class="export-canvas"></canvas>
+</view>

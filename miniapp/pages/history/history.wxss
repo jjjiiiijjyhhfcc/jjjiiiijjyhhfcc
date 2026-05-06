@@ -1,0 +1,100 @@
+.history-page {
+  background:
+    linear-gradient(180deg, #F7F8FC 0%, #F2F2F7 40%, #F2F2F7 100%);
+}
+
+.history-list {
+  padding-bottom: 12rpx;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  padding: 22rpx;
+}
+
+.history-thumb {
+  width: 156rpx;
+  height: 204rpx;
+  border-radius: 22rpx;
+  background: #EFF1F6;
+  margin-right: 22rpx;
+  flex-shrink: 0;
+}
+
+.history-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.history-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16rpx;
+}
+
+.history-title {
+  max-width: 60%;
+  font-size: 29rpx;
+  font-weight: 600;
+  color: #1C1C1E;
+}
+
+.history-time {
+  font-size: 22rpx;
+  color: #8E8E93;
+  margin-left: 14rpx;
+}
+
+.history-tags {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -6rpx -8rpx;
+}
+
+.history-tag {
+  margin: 0 6rpx 8rpx;
+  padding: 8rpx 16rpx;
+  border-radius: 999rpx;
+  background: #F2F2F7;
+  font-size: 21rpx;
+  color: #636366;
+}
+
+.history-arrow {
+  margin-left: 14rpx;
+  font-size: 28rpx;
+  color: #C7C7CC;
+}
+
+.empty-card {
+  margin-top: 60rpx;
+  text-align: center;
+  padding: 52rpx 34rpx;
+}
+
+.empty-icon {
+  width: 58rpx;
+  height: 58rpx;
+  margin-bottom: 18rpx;
+}
+
+.empty-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #1C1C1E;
+  margin-bottom: 16rpx;
+}
+
+.empty-desc {
+  font-size: 24rpx;
+  line-height: 1.8;
+  color: #8E8E93;
+}
+
+.empty-button {
+  margin-top: 28rpx;
+  height: 86rpx;
+  line-height: 86rpx;
+}

@@ -1,0 +1,32 @@
+<view class="container history-page">
+  <view class="screen-header">
+    <text class="screen-badge">历史记录</text>
+    <text class="screen-title">最近做过的证件照</text>
+    <text class="screen-caption">保存过的结果会留在这里，可以再次查看，也能继续调整。</text>
+  </view>
+
+  <view class="history-list" wx:if="{{history.length > 0}}">
+    <view class="history-item card" wx:for="{{history}}" wx:key="id" data-id="{{item.id}}" bindtap="openHistoryItem">
+      <image class="history-thumb" src="{{item.thumbPath}}" mode="aspectFill"></image>
+      <view class="history-info">
+        <view class="history-top">
+          <text class="history-title">{{item.presetLabel}}</text>
+          <text class="history-time">{{item.timeLabel}}</text>
+        </view>
+        <view class="history-tags">
+          <text class="history-tag">{{item.backgroundLabel}}</text>
+          <text class="history-tag">{{item.sizeLabel}}</text>
+          <text class="history-tag">{{item.enhanceLabel}}</text>
+        </view>
+      </view>
+      <text class="history-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="empty-card card" wx:else>
+    <image class="empty-icon" src="/assets/icons/icon-history.png" mode="aspectFit"></image>
+    <view class="empty-title">还没有保存过证件照</view>
+    <view class="empty-desc">做完并保存第一张后，这里会自动帮你留档，方便以后继续使用。</view>
+    <button class="btn-primary empty-button" bindtap="createFirstPhoto">去制作第一张</button>
+  </view>
+</view>

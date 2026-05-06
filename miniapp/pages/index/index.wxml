@@ -1,0 +1,130 @@
+<view class="container index-page">
+  <view class="screen-header">
+    <text class="screen-badge">AI 证件照</text>
+    <text class="screen-title">把日常照片变成可提交的证件照</text>
+    <text class="screen-caption">上传正面照后自动抠图，再完成换背景、改尺寸和文件大小调整。</text>
+  </view>
+
+  <view class="hero card">
+    <view class="hero-topline">
+      <text class="hero-kicker">完全免费</text>
+      <text class="hero-kicker">自动抠图</text>
+      <text class="hero-kicker muted">直接保存</text>
+    </view>
+    <view class="hero-title">适合报名、简历和考试提交</view>
+    <view class="hero-subtitle">从一张普通照片开始，几步完成规范、清爽、能直接保存使用的证件照。</view>
+
+    <view class="hero-points">
+      <view class="hero-point" wx:for="{{featurePoints}}" wx:key="title">
+        <image class="point-icon" src="{{item.icon}}" mode="aspectFit"></image>
+        <view class="point-copy">
+          <text class="point-title">{{item.title}}</text>
+          <text class="point-desc">{{item.desc}}</text>
+        </view>
+      </view>
+    </view>
+
+    <button class="btn-primary hero-button" bindtap="chooseImage">选择照片，立即开始</button>
+    <view class="trust-row">
+      <text class="trust-pill" wx:for="{{trustPoints}}" wx:key="*this">{{item}}</text>
+    </view>
+    <view class="hero-actions">
+      <text class="hero-link" bindtap="openHistory">历史记录</text>
+      <text class="hero-link" bindtap="openSettings">帮助与设置</text>
+    </view>
+  </view>
+
+  <view class="section-head">
+    <view class="section-label">
+      <image class="section-icon" src="/assets/icons/icon-free.png" mode="aspectFit"></image>
+      <text class="group-label">适用场景</text>
+    </view>
+    <text class="section-caption">常见提交用途</text>
+  </view>
+  <view class="card capability-card">
+    <view class="scene-grid">
+      <text class="scene-pill" wx:for="{{sceneTags}}" wx:key="*this">{{item}}</text>
+    </view>
+  </view>
+
+  <view class="section-head">
+    <view class="section-label">
+      <image class="section-icon" src="/assets/icons/icon-upload.png" mode="aspectFit"></image>
+      <text class="group-label">拍照建议</text>
+    </view>
+    <text class="section-caption">这样更容易出图</text>
+  </view>
+  <view class="card capability-card">
+    <view class="tips-list">
+      <view class="tip-item" wx:for="{{shootingTips}}" wx:key="*this">
+        <view class="tip-dot"></view>
+        <text class="tip-text">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-head">
+    <view class="section-label">
+      <image class="section-icon" src="/assets/icons/icon-size.png" mode="aspectFit"></image>
+      <text class="group-label">常用规格</text>
+    </view>
+    <text class="section-caption">国内常用像素尺寸</text>
+  </view>
+  <view class="card capability-card">
+    <view class="preset-list">
+      <view class="preset-item" wx:for="{{presetOptions}}" wx:key="id">
+        <view class="preset-copy">
+          <text class="preset-name">{{item.label}}</text>
+          <text class="preset-caption">常用证件照</text>
+        </view>
+        <text class="preset-size">{{item.width}} × {{item.height}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-head">
+    <view class="section-label">
+      <image class="section-icon" src="/assets/icons/icon-format.png" mode="aspectFit"></image>
+      <text class="group-label">背景与导出</text>
+    </view>
+    <text class="section-caption">支持 JPG / PNG</text>
+  </view>
+  <view class="card capability-card">
+    <view class="background-row">
+      <view class="background-pill" wx:for="{{backgroundOptions}}" wx:key="id">
+        <view
+          class="background-swatch {{item.id === 'transparent' ? 'transparent-swatch' : ''}}"
+          style="background: {{item.id === 'transparent' ? '#F3F6FB' : item.color}};"
+        ></view>
+        <text>{{item.label}}</text>
+      </view>
+    </view>
+    <view class="export-summary">
+      <view class="export-tag">JPG</view>
+      <text>支持 {{jpgKbSummary}} 多档大小控制</text>
+    </view>
+    <view class="export-summary">
+      <view class="export-tag secondary">PNG</view>
+      <text>适合透明底保存和继续排版，不承诺精确 KB</text>
+    </view>
+  </view>
+
+  <view class="section-head">
+    <view class="section-label">
+      <image class="section-icon" src="/assets/icons/icon-enhance.png" mode="aspectFit"></image>
+      <text class="group-label">制作流程</text>
+    </view>
+    <text class="section-caption">三步完成</text>
+  </view>
+  <view class="card">
+    <view class="steps">
+      <view class="step-item" wx:for="{{steps}}" wx:key="title">
+        <view class="step-index">{{index + 1}}</view>
+        <view class="step-copy">
+          <text class="step-title">{{item.title}}</text>
+          <text class="step-desc">{{item.desc}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

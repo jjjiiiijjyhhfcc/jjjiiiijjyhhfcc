@@ -1,0 +1,80 @@
+{
+  "description": "AI智能修图小程序",
+  "packOptions": {
+    "ignore": []
+  },
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "preloadBackgroundData": false,
+    "minified": true,
+    "newFeature": true,
+    "coverView": true,
+    "nodeModules": false,
+    "autoAudits": false,
+    "showShadowRootInSetHtml": true,
+    "checkInvalidKey": true,
+    "checkSiteMap": true,
+    "uploadWithSourceMap": true,
+    "compileHotReLoad": false,
+    "useMultiFrameRuntime": true,
+    "useApiHook": true,
+    "useApiHostProcess": true,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    },
+    "enableEngineNative": false,
+    "useIsolateContext": true,
+    "userConfirmedBundleSwitch": false,
+    "packWithNativeTrue": false,
+    "minifyWXML": true,
+    "disableUseStrict": false,
+    "minifyWXSS": true,
+    "showES6CompileOption": false,
+    "minifyProgram": true,
+    "bannerUrl": "",
+    "useApiCache": true,
+    "bundleFileList": [],
+    "bundleStrategy": "guest",
+    "previewOnline": false
+  },
+  "compileType": "miniprogram",
+  "libVersion": "3.3.5",
+  "appid": "wxdbe0bec82033e212",
+  "projectname": "AI%E6%99%BA%E8%83%BD%E4%BF%AE%E5%9B%BE",
+  "condition": {
+    "search": {
+      "list": []
+    },
+    "conversation": {
+      "list": []
+    },
+    "game": {
+      "list": []
+    },
+    "plugin": {
+      "list": []
+    },
+    "gamePlugin": {
+      "list": []
+    },
+    "miniprogram": {
+      "list": []
+    }
+  },
+  "srcMiniprogramRoot": "",
+  "deviceOrientation": "portrait",
+  "permittedCountries": [
+    "*"
+  ],
+  "networkTimeout": {
+    "request": 60000,
+    "connectSocket": 60000,
+    "uploadFile": 60000,
+    "downloadFile": 60000
+  }
+}

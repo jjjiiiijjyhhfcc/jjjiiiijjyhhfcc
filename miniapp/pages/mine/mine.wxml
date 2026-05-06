@@ -1,0 +1,98 @@
+<view class="container mine-page">
+  <view class="screen-header">
+    <text class="screen-badge">帮助与设置</text>
+    <text class="screen-title">设置与帮助</text>
+    <text class="screen-caption">这里可以查看使用情况、相册权限和本机历史，让制作过程更顺手。</text>
+  </view>
+
+  <view class="card list-card">
+    <view class="list-row">
+      <view class="row-leading">
+        <image class="row-icon" src="/assets/icons/icon-free.png" mode="aspectFit"></image>
+        <view class="row-copy">
+          <text class="row-title">完全免费使用</text>
+          <text class="row-subtitle">没有套餐和水印限制，常用规格、自定义尺寸和导出能力都可直接使用。</text>
+        </view>
+      </view>
+      <text class="row-value accent">{{freeModeLabel}}</text>
+    </view>
+    <view class="list-row">
+      <view class="row-leading">
+        <image class="row-icon" src="/assets/icons/icon-history.png" mode="aspectFit"></image>
+        <view class="row-copy">
+          <text class="row-title">最近导出</text>
+          <text class="row-subtitle">保存成功后的证件照会保留在历史页，方便重新查看和继续调整。</text>
+        </view>
+      </view>
+      <text class="row-value">{{historyCount}} 条</text>
+    </view>
+  </view>
+
+  <view class="group-label">本机使用情况</view>
+  <view class="stats card">
+    <view class="stats-row">
+      <view class="stat-item">
+        <text class="stat-num">{{mattingCount}}</text>
+        <text class="stat-label">抠图次数</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num">{{exportCount}}</text>
+        <text class="stat-label">导出次数</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num">{{saveCount}}</text>
+        <text class="stat-label">保存次数</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="group-label">权限与存储</view>
+  <view class="card list-card">
+    <view class="list-row" bindtap="openAlbumSettings">
+      <view class="row-leading">
+        <image class="row-icon" src="/assets/icons/icon-album.png" mode="aspectFit"></image>
+        <view class="row-copy">
+          <text class="row-title">保存到相册的权限</text>
+          <text class="row-subtitle">如果你想把证件照存到系统相册，需要允许微信访问照片。</text>
+        </view>
+      </view>
+      <text class="row-value">{{albumPermissionLabel}}</text>
+      <text class="row-arrow">›</text>
+    </view>
+    <view class="list-row" bindtap="clearLocalHistory">
+      <view class="row-leading">
+        <image class="row-icon" src="/assets/icons/icon-storage.png" mode="aspectFit"></image>
+        <view class="row-copy">
+          <text class="row-title">清空本机历史</text>
+          <text class="row-subtitle">只移除当前设备里的历史入口，不影响已经保存到相册的图片。</text>
+        </view>
+      </view>
+      <text class="row-value danger">清空</text>
+      <text class="row-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="group-label">产品说明</view>
+  <view class="card list-card">
+    <view class="list-row">
+      <view class="row-leading">
+        <image class="row-icon" src="/assets/icons/icon-about.png" mode="aspectFit"></image>
+        <view class="row-copy">
+          <text class="row-title">这款产品能做什么</text>
+          <text class="row-subtitle">它会先帮你抠出人物，再完成换底、改尺寸、调大小和保存导出。</text>
+        </view>
+      </view>
+      <text class="row-value accent">{{productStatusLabel}}</text>
+    </view>
+    <view class="list-row">
+      <view class="row-leading">
+        <image class="row-icon" src="/assets/icons/tab-settings.png" mode="aspectFit"></image>
+        <view class="row-copy">
+          <text class="row-title">版本与更新</text>
+          <text class="row-subtitle">这版已经按更适合普通用户的产品体验整理过，后续还会继续优化界面和流程。</text>
+        </view>
+      </view>
+      <text class="row-value">版本 {{versionLabel}}</text>
+    </view>
+  </view>
+</view>
